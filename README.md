@@ -47,7 +47,9 @@ MVP-Sistemas-Inteligentes/
 ```
 ---
 
-## 3. Pipeline de Machine Learning e ResultadosO fluxo experimental no notebook (notebook/colab.ipynb) segue boas práticas para evitar data leakage:
+## 3. Pipeline de Machine Learning e Resultados
+
+O fluxo experimental no notebook (notebook/colab.ipynb) segue boas práticas para evitar data leakage:
 
 1. Carga Reprodutível: leitura direta do CSV a partir da URL raw no GitHub.
 2. Limpeza e Divisão Estratificada: remoção de customerID, conversão de TotalCharges para numérico (errors="coerce") e divisão estratificada em treino (80% — 5.634 amostras) e teste (20% — 1.409 amostras) com random_state=42.
