@@ -44,7 +44,7 @@ MVP-Sistemas-Inteligentes/
 │   └── colab.ipynb                       # Notebook reprodutível de modelagem e avaliação
 ├── requirements.txt                      # Dependências do projeto
 └── README.md                             # Documentação do projeto
-
+```
 ---
 
 ## 3. Pipeline de Machine Learning e ResultadosO fluxo experimental no notebook (notebook/colab.ipynb) segue boas práticas para evitar data leakage:
