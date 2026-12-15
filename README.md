@@ -73,3 +73,14 @@ Pré-requisitos:
 Passo a Passo:
 
 1. Clone o repositório e acesse a pasta do projeto:
+  git clone [https://github.com/laurabonilauri-lang/MVP-Sistemas-Inteligentes.git](https://github.com/laurabonilauri-lang/MVP-Sistemas-Inteligentes.git)
+cd MVP-Sistemas-Inteligentes
+2. Crie e ative um ambiente virtual:
+   python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+3. Instale as dependências:
+   pip install -r requirements.txt
+4. Inicie o servidor flask:
+   python backend/app.py
+5. Acesse a aplicação no navegador:
+   Abra http://127.0.0.1:5000, preencha os atributos do cliente e clique em Prever Churn.
