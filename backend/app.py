@@ -5,6 +5,9 @@ import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "model" / "telco_churn_pipeline.joblib"
+FRONTEND_DIR = BASE_DIR.parent / "frontend"
+
+app = Flask(__name__, template_folder=str(FRONTEND_DIR))
 
 app = Flask(__name__, template_folder="templates")
 
