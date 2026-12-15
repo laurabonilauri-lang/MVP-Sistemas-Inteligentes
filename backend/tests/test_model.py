@@ -10,7 +10,6 @@ DATASET_URL = (
 )
 MODEL_PATH = (
     Path(__file__).resolve().parent.parent
-    / "app"
     / "model"
     / "telco_churn_pipeline.joblib"
 )
