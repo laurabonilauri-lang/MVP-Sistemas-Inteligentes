@@ -9,8 +9,6 @@ FRONTEND_DIR = BASE_DIR.parent / "frontend"
 
 app = Flask(__name__, template_folder=str(FRONTEND_DIR))
 
-app = Flask(__name__, template_folder="templates")
-
 model_pipeline = joblib.load(MODEL_PATH)
 
 EXPECTED_COLUMNS = [
