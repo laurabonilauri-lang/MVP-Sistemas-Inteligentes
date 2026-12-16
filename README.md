@@ -124,6 +124,7 @@ Durante o desenvolvimento da solução, foram considerados princípios de segura
 ## 7. Demonstração em Vídeo
 
 - Link para o vídeo:
+  https://youtu.be/J1z7MQEwrIU
 
 - Link para o notebook no Google Colab:
   https://colab.research.google.com/drive/1zjcvGR803jxkXlj5baotj39Hl9TvmIau?usp=sharing
