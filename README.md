@@ -73,14 +73,57 @@ Pré-requisitos:
 Passo a Passo:
 
 1. Clone o repositório e acesse a pasta do projeto:
+   
   git clone [https://github.com/laurabonilauri-lang/MVP-Sistemas-Inteligentes.git](https://github.com/laurabonilauri-lang/MVP-Sistemas-Inteligentes.git)
 cd MVP-Sistemas-Inteligentes
+
 2. Crie e ative um ambiente virtual:
+   
    python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
 3. Instale as dependências:
+   
    pip install -r requirements.txt
+  
 4. Inicie o servidor flask:
+   
    python backend/app.py
+   
 5. Acesse a aplicação no navegador:
+   
    Abra http://127.0.0.1:5000, preencha os atributos do cliente e clique em Prever Churn.
+
+
+   ---
+
+   ## 5. Testes Automatizados com PyTest
+
+   O arquivo backend/tests/test_model.py carrega o pipeline exportado (telco_churn_pipeline.joblib), reconstrói o conjunto de teste estratificado e valida se o modelo atende aos limiares mínimos de desempenho definidos (Accuracy >= 0.72, F1-Score >= 0.60 e Recall >= 0.70).
+
+Para executar a suíte de testes:
+
+pytest -v
+
+---
+
+## 6. Boas Práticas de Desenvolvimento de Software Seguro
+
+Durante o desenvolvimento da solução, foram considerados princípios de segurança e privacidade alinhados à proteção de dados e à confiabilidade de sistemas baseados em Machine Learning:
+
+- Anonimização e Minimização de Dados: a coluna customerID foi descartada antes do treinamento para evitar o processamento desnecessário de identificadores únicos. Em um cenário produtivo de telecomunicações (em conformidade com a LGPD), dados pessoais identificáveis (nome, CPF, telefone ou endereço) devem ser anonimizados ou pseudonimizados antes da ingestão, trafegando apenas os atributos estritamente necessários para a inferência e sem persistência de dados sensíveis em logs de requisição.
+
+- Validação e Sanitização de Entradas: o endpoint POST /predict verifica se o corpo da requisição é um JSON válido, valida a presença obrigatória das 19 features esperadas e realiza a conversão explícita de tipos (int, float e str normalizada) antes de repassar os dados ao pipeline, bloqueando payloads incompletos ou malformados com status HTTP 400.
+
+- Integridade na Desserialização e Controle de Dependências: arquivos serializados com joblib/pickle podem representar vetor de execução arbitraria caso sejam adulterados; por isso, o carregamento é restrito ao artefato versionado internamente no repositório (backend/model/telco_churn_pipeline.joblib), mantendo versões fixadas no requirements.txt para evitar incompatibilidades entre treino e inferência.
+
+- Tratamento Seguro de Erros: exceções internas inesperadas durante a predição são capturadas no back-end e respondidas com mensagem genérica (HTTP 500), evitando o vazamento de stack traces, caminhos de diretórios ou detalhes da infraestrutura para o cliente.
+
+---
+
+## 7. Demonstração em Vídeo
+
+- Link para o vídeo:
+
+- Link para o notebook no Google Colab:
+  https://colab.research.google.com/drive/1zjcvGR803jxkXlj5baotj39Hl9TvmIau?usp=sharing
